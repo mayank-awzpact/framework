@@ -1,0 +1,235 @@
+
+        .trending-section {
+            padding: 1.5rem 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        }
+
+        .trending-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(46, 49, 146, 0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .trending-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .trending-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #2e3192 0%, #4c63d2 100%);
+        }
+
+        .trending-content {
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .trending-badge {
+            background: linear-gradient(135deg, #2e3192 0%, #4c63d2 100%);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 3px 12px rgba(46, 49, 146, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .trending-badge:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 18px rgba(46, 49, 146, 0.35);
+        }
+
+        .trending-badge .badge-icon {
+            font-size: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .trending-slider-container {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+        }
+
+        .tiny-slider-inner {
+            position: relative;
+        }
+
+        .trending-news-link {
+            color: #2c3e50;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            transition: all 0.3s ease;
+            display: block;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .trending-news-link::before {
+            content: '▶';
+            color: #2e3192;
+            font-size: 0.7rem;
+            margin-right: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .trending-news-link:hover {
+            color: #2e3192;
+            text-decoration: none;
+            transform: translateX(5px);
+        }
+
+        .trending-news-link:hover::before {
+            transform: translateX(3px);
+            color: #4c63d2;
+        }
+
+        .trending-controls {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .trending-control-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: white;
+            border: 1.5px solid #e9ecef;
+            color: #6c757d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+        }
+
+        .trending-control-btn:hover {
+            background: #2e3192;
+            color: white;
+            border-color: #2e3192;
+            transform: scale(1.1);
+        }
+
+        .trending-counter {
+            background: rgba(46, 49, 146, 0.1);
+            color: #2e3192;
+            padding: 0.3rem 0.7rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .trending-section {
+                padding: 1rem 0;
+            }
+
+            .trending-content {
+                flex-direction: column;
+                gap: 0.75rem;
+                padding: 1rem;
+            }
+
+            .trending-badge {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+                align-self: flex-start;
+            }
+
+            .trending-slider-container {
+                width: 100%;
+            }
+
+            .trending-controls {
+                align-self: center;
+            }
+
+            .trending-news-link {
+                font-size: 0.9rem;
+                text-align: center;
+            }
+        }
+
+        /* Loading State */
+        .trending-loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            color: #6c757d;
+            font-style: italic;
+        }
+
+        .trending-loading::before {
+            content: '';
+            width: 16px;
+            height: 16px;
+            border: 2px solid #e9ecef;
+            border-top: 2px solid #2e3192;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 0.5rem;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Smooth transitions */
+        .trending-card * {
+            transition: all 0.3s ease;
+        }
+
+        /* Focus states for accessibility */
+        .trending-news-link:focus,
+        .trending-control-btn:focus {
+            outline: 2px solid #2e3192;
+            outline-offset: 2px;
+        }

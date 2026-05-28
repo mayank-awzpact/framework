@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ config('app.name') }}</title>
+    <link rel="icon" href="{{ asset('storage/img/apnoka-ca.png') }}">
+    <link href="{{ asset('css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/backend.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/users.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/subsceiber.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/comments.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/category.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/posts.css') }}">
+</head>
+<body>
+    <div class="overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    <div class="container-fluid">
+        <div class="row flex-nowrap">
+            <nav class="col-md-2 sidebar d-md-block" id="sidebarMenu">
+                <div class="text-center mb-4">
+                    <a href="{{ url('/') }}">
+                        <img src="{{ asset('storage/img/ApnoKaCAcolor.svg') }}" class="img-fluid" style="width: 140px;">
+                    </a>
+                </div>
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                            <i class="bi bi-speedometer2"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('tag.index') }}" class="nav-link {{ request()->routeIs('tag.*') ? 'active' : '' }}">
+                            <i class="bi bi-tags"></i>Tags
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('category.index') }}" class="nav-link {{ request()->routeIs('category.*') ? 'active' : '' }}">
+                            <i class="bi bi-bookmark-plus"></i>Categories
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('post.index') }}" class="nav-link {{ request()->routeIs('post.*') ? 'active' : '' }}">
+                            <i class="bi bi-journal-text"></i>Posts
+                        </a>
+                    </li>
+
+                   <li class="nav-item">
+                        <a href="{{ route('meta.index') }}" class="nav-link {{ request()->routeIs('meta.*') ? 'active' : '' }}">
+                            <i class="bi bi-tags"></i> Meta
+                        </a>
+                    </li>
+
+
+                    <li class="nav-item">
+                        <a href="{{ route('comment.index') }}" class="nav-link {{ request()->routeIs('comment.*') ? 'active' : '' }}">
+                            <i class="bi bi-chat-dots"></i>Comments
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('subscribers.index') }}" class="nav-link {{ request()->routeIs('subscribers.*') ? 'active' : '' }}">
+                            <i class="bi bi-envelope"></i>Subscribers
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">
+                            <i class="bi bi-people"></i>Users
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" href="{{ route('users.index') }}">
+                                    <i class="bi bi-person-plus me-2"></i>Manage Users
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="col px-0">
+
+                <nav class="navbar navbar-expand-lg shadow-sm border-bottom">
+                    <div class="container-fluid">
+                        <button class="btn btn-outline-primary d-md-none" type="button" onclick="toggleSidebar()">
+                            <i class="bi bi-list"></i>
+                        </button>
+                        <img src="{{ asset('storage/img/ApnoKaCAcolor.svg') }}" alt="Logo" style="width: 180px;" class="d-none d-md-block">
+                        <ul class="navbar-nav ms-auto">
+                            @auth
+                                <li class="nav-item dropdown user-dropdown">
+                                    <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <div class="user-avatar me-2">
+                                            <i class="bi bi-person-fill"></i>
+                                        </div>
+                                        <div class="d-none d-lg-block text-start">
+                                            <div class="fw-semibold">{{ Auth::user()->name }}</div>
+                                            <small class="text-muted">{{ Auth::user()->email }}</small>
+                                        </div>
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+                                        <li class="dropdown-item-text">
+                                            <div class="d-flex align-items-center">
+                                                <div class="user-avatar me-3">
+                                                    <i class="bi bi-person-fill"></i>
+                                                </div>
+                                                <div>
+                                                    <div class="fw-semibold">{{ Auth::user()->name }}</div>
+                                                    <small>{{ Auth::user()->email }}</small>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li>
+                                            <a class="dropdown-item" href="{{ route('users.index') }}">
+                                                <i class="bi bi-person-gear me-2"></i>Edit Profile
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" href="#">
+                                                <i class="bi bi-gear me-2"></i>Settings
+                                            </a>
+                                        </li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li>
+                                            <form method="POST" action="{{ route('logout') }}" class="d-inline">
+                                                @csrf
+                                                <button type="submit" class="dropdown-item text-danger">
+                                                    <i class="bi bi-power me-2"></i>Logout
+                                                </button>
+                                            </form>
+                                        </li>
+                                    </ul>
+                                </li>
+                            @endauth
+                            @guest
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ route('administrator.login') }}">
+                                        <i class="bi bi-box-arrow-in-right me-1"></i>Login
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ route('register') }}">
+                                        <i class="bi bi-person-plus me-1"></i>Register
+                                    </a>
+                                </li>
+                            @endguest
+                        </ul>
+                    </div>
+                </nav>
+
+                <!-- Enhanced Main Page Content -->
+                <main class="content">
+                    @yield('content')
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
+    <script src="/vendor/laravel-filemanager/js/stand-alone-button.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebarMenu');
+            const overlay = document.getElementById('sidebarOverlay');
+
+            sidebar.classList.toggle('show');
+            overlay.classList.toggle('show');
+        }
+
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebarMenu');
+            const toggle = document.querySelector('.btn-outline-primary');
+
+            if (window.innerWidth <= 767 &&
+                !sidebar.contains(event.target) &&
+                !toggle.contains(event.target) &&
+                sidebar.classList.contains('show')) {
+                toggleSidebar();
+            }
+        });
+
+
+        document.addEventListener('DOMContentLoaded', function() {
+
+            var dropdownElementList = [].slice.call(document.querySelectorAll('.dropdown-toggle'));
+            var dropdownList = dropdownElementList.map(function (dropdownToggleEl) {
+                return new bootstrap.Dropdown(dropdownToggleEl);
+            });
+        });
+
+        $(document).ready(function () {
+            $('#content').summernote({
+                height: 300,
+                placeholder: 'Write your content here...',
+                toolbar: [
+                    ['style', ['bold', 'italic', 'underline', 'clear']],
+                    ['font', ['strikethrough', 'superscript', 'subscript']],
+                    ['para', ['ul', 'ol', 'paragraph']],
+                    ['insert', ['link', 'picture', 'video']],
+                    ['view', ['fullscreen', 'codeview', 'help']]
+                ]
+            });
+
+            $('#lfm_intro_btn, #lfm_image_btn, #lfm_meta_image_btn, #lfm').filemanager('image');
+
+            $('#image').on('change', function () {
+                $('#image-preview').attr('src', $(this).val()).show();
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            @if (session('success'))
+            Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'success',
+                title: '{{ session('success') }}',
+                showConfirmButton: false,
+                timer: 4000,
+                timerProgressBar: true,
+                background: '#f0fdf4',
+                color: '#166534',
+                iconColor: '#10b981'
+            });
+            @endif
+
+            @if (session('error'))
+            Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'error',
+                title: '{{ session('error') }}',
+                showConfirmButton: false,
+                timer: 4000,
+                timerProgressBar: true,
+                background: '#fef2f2',
+                color: '#dc2626',
+                iconColor: '#ef4444'
+            });
+            @endif
+        });
+    </script>
+</body>
+</html>

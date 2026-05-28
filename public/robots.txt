@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /in/
+Disallow: /search
+Disallow: /tag/
+Disallow: /*?utm_
+Disallow: /*&utm_
+Disallow: /*?ref=
+Disallow: /*&ref=
+Sitemap: https://www.apnokaca.com/sitemap.xml
